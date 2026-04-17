@@ -1,0 +1,238 @@
+:root {
+  --bg: #0f1412;
+  --panel: #18201c;
+  --panel-2: #1f2a24;
+  --line: #2c3a33;
+  --text: #eef4ef;
+  --muted: #afbbb2;
+  --accent: #8bc5a1;
+  --accent-2: #d9c88c;
+  --danger: #ff9e9e;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1b2721 0%, var(--bg) 45%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+input {
+  width: 100%;
+  background: #0f1512;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+}
+
+.page-shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.hero-card, .panel, .opportunity-card, .empty-card, .warning-box {
+  background: rgba(24, 32, 28, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.hero-card {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 24px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.hero-card h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3.2rem); }
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+.hero-copy, .panel-header p, .microcopy, .meta-line, .notes-box p, .empty-card p, .selector-header p, .preset-card small {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.top-chip-row { margin-top: 18px; }
+.hero-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+.stat-card, .result-badge, .summary-pill {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+.stat-card span, .result-badge span, .summary-pill span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+.stat-card strong, .result-badge strong, .summary-pill strong {
+  font-size: 1.05rem;
+}
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.98fr) minmax(440px, 1.02fr);
+  gap: 24px;
+}
+.panel { padding: 22px; }
+.panel-header, .selector-header, .opportunity-header, .actions-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+.panel-header h2, .selector-header h3, .opportunity-header h3 {
+  margin: 0;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.field span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.selector-block + .selector-block, .result-section + .result-section { margin-top: 18px; }
+.selector-header { margin-bottom: 12px; }
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sports-grid { max-height: 420px; overflow: auto; padding-right: 4px; }
+.compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.checkbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+.checkbox-card input { width: 16px; height: 16px; margin-top: 2px; }
+.checkbox-card small { display: block; color: var(--muted); margin-top: 2px; }
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.toggle-chip, .ghost-button, .primary-button {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 0.7rem 1rem;
+  background: transparent;
+  color: var(--text);
+}
+.active-chip, .primary-button {
+  background: linear-gradient(135deg, var(--accent), #5d9874);
+  color: #0b130e;
+  border-color: transparent;
+  font-weight: 700;
+}
+.ghost-button:hover, .toggle-chip:hover { border-color: var(--accent); }
+.primary-button:disabled { opacity: 0.6; cursor: not-allowed; }
+.actions-row {
+  align-items: center;
+  margin-top: 20px;
+}
+.results-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.warning-box, .empty-card { padding: 18px; }
+.warning-box ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+.opportunity-list { display: grid; gap: 14px; }
+.opportunity-card { padding: 18px; }
+.edge-pill {
+  background: rgba(139, 197, 161, 0.18);
+  color: var(--accent);
+  border: 1px solid rgba(139, 197, 161, 0.35);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.opportunity-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.selection-table { display: grid; gap: 10px; }
+.selection-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  background: rgba(255,255,255,0.02);
+}
+.selection-row p { margin: 4px 0 6px; color: var(--muted); }
+.selection-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.notes-box {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.error-text { color: var(--danger); }
+.preset-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.preset-list { display: grid; gap: 10px; margin-top: 10px; }
+.preset-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.02);
+}
+.compact-actions { justify-content: flex-end; }
+.result-section { margin-top: 20px; }
+
+@media (max-width: 1120px) {
+  .hero-card, .panel-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 780px) {
+  .page-shell { padding: 14px; }
+  .hero-card, .panel { padding: 18px; border-radius: 20px; }
+  .hero-stat-grid, .results-meta, .field-grid, .opportunity-summary, .checkbox-grid, .compact-grid {
+    grid-template-columns: 1fr;
+  }
+  .selection-row, .preset-row { grid-template-columns: 1fr; }
+  .selection-metrics { align-items: flex-start; }
+  .actions-row, .panel-header, .selector-header, .opportunity-header, .preset-card { flex-direction: column; }
+}
